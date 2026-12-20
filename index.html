@@ -4,98 +4,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b18">
-  <title>AI Finger Counter</title>
+  <meta name="theme-color" content="#080914">
+  <meta name="description" content="GestureX Pro - AI-powered real-time hand tracking and finger counting.">
+  <title>GestureX Pro | AI Hand Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-  <nav class="navbar">
-    <div class="logo">✦ Finger<span>AI</span></div>
-    <div class="status">
-      <span class="dot"></span> AI VISION SYSTEM
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">G</span>
+      <span>GESTURE<span class="brand-accent">X</span></span>
+      <small>PRO</small>
+    </a>
+
+    <div class="nav-status">
+      <span class="status-dot" id="cameraStatusDot"></span>
+      <span id="cameraStatus">SYSTEM READY</span>
     </div>
-  </nav>
+  </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">POWERED BY COMPUTER VISION</p>
-      <h1>AI Finger <span>Counter</span></h1>
-      <p class="subtitle">
-        Show your hand to the camera. Let AI count your fingers.
-      </p>
+      <div class="eyebrow"><span></span> NEXT-GEN COMPUTER VISION</div>
+      <h1>Control the world<br>with your <span>hands.</span></h1>
+      <p>Real-time AI hand tracking, multi-hand recognition and intelligent finger counting.</p>
     </section>
 
     <section class="dashboard">
-
-      <div class="camera-card">
-        <div class="card-heading">
-          <h2>Live Camera</h2>
-          <span id="cameraStatus">Camera Off</span>
+      <div class="panel camera-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-tag">LIVE DETECTION</div>
+            <h2>Camera Preview</h2>
+          </div>
+          <span class="live-pill" id="livePill">OFFLINE</span>
         </div>
 
-        <div class="camera-box">
-          <video id="video" autoplay playsinline muted></video>
+        <div class="camera-frame">
+          <video id="video" autoplay muted playsinline></video>
           <canvas id="canvas"></canvas>
 
-          <div class="camera-message" id="cameraMessage">
-            <div class="camera-icon">📷</div>
+          <div class="camera-placeholder" id="cameraMessage">
+            <div class="camera-symbol">◎</div>
             <h3>Camera is waiting</h3>
-            <p>Start camera to begin finger detection</p>
+            <p>Start your camera to begin AI hand detection.</p>
           </div>
+
+          <div class="camera-corner top-left"></div>
+          <div class="camera-corner top-right"></div>
+          <div class="camera-corner bottom-left"></div>
+          <div class="camera-corner bottom-right"></div>
         </div>
 
-        <div class="controls">
-          <button id="startBtn" class="start-btn">
-            Start Camera
-          </button>
-          <button id="stopBtn" class="stop-btn" disabled>
-            Stop Camera
-          </button>
+        <div class="camera-actions">
+          <button class="btn btn-primary" id="startBtn">▶ Start Camera</button>
+          <button class="btn btn-secondary" id="stopBtn" disabled>■ Stop Camera</button>
         </div>
 
-        <p class="hint" id="hint">
-          Allow camera permission when your browser asks.
-        </p>
+        <p class="hint" id="hint">Camera is ready. Allow camera permission when asked.</p>
       </div>
 
-      <div class="result-card">
-        <p class="result-label">TOTAL FINGERS DETECTED</p>
-
-        <div class="number" id="totalCount">0</div>
-
-        <p class="result-subtitle" id="resultText">
-          Waiting for hands...
-        </p>
-
-        <div class="divider"></div>
-
-        <div class="stats">
+      <div class="panel analytics-panel">
+        <div class="panel-heading">
           <div>
-            <span id="handCount">0</span>
-            <p>Hands detected</p>
+            <div class="section-tag">AI ANALYTICS</div>
+            <h2>Finger Counter</h2>
           </div>
-          <div>
-            <span id="fps">0</span>
-            <p>Detection FPS</p>
+          <div class="sparkle">✦</div>
+        </div>
+
+        <div class="count-ring">
+          <div class="count-number" id="totalCount">0</div>
+          <div class="count-label">TOTAL FINGERS</div>
+        </div>
+
+        <p class="result-text" id="resultText">Camera is stopped.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong id="handCount">0</strong>
+            <span>Hands detected</span>
+          </div>
+          <div class="stat-box">
+            <strong id="fps">0</strong>
+            <span>Detection FPS</span>
+          </div>
+          <div class="stat-box">
+            <strong id="confidence">0%</strong>
+            <span>AI confidence</span>
+          </div>
+          <div class="stat-box">
+            <strong>7</strong>
+            <span>Max hands setting</span>
           </div>
         </div>
 
-        <div class="divider"></div>
+        <div class="details-heading">
+          <span>HAND DETAILS</span>
+          <span class="detail-live">● LIVE</span>
+        </div>
 
-        <h3 class="hand-heading">HAND DETAILS</h3>
-        <div id="handDetails" class="hand-details">
+        <div class="hand-details" id="handDetails">
           No hands detected yet.
         </div>
       </div>
-
     </section>
 
-    <footer>
-      <p>Made with ♥ using MediaPipe AI</p>
-      <p>Camera processing happens in your browser.</p>
-    </footer>
+    <section class="feedback-panel panel">
+      <div class="section-tag">SMART ASSISTANT</div>
+      <h2>Your Gesture Performance</h2>
+      <p class="feedback-message" id="performanceFeedback">
+        Start the camera and show your hand. GestureX will give you feedback.
+      </p>
+
+      <div class="feedback-bottom">
+        <span>GESTUREX AI INSIGHTS</span>
+        <span id="performanceLevel">WAITING FOR ACTIVITY</span>
+      </div>
+    </section>
+
+    <section class="feedback-panel panel language-panel">
+      <div class="section-tag">COMMUNITY GUIDELINES</div>
+      <h2>Keep it respectful</h2>
+      <p>Try the text feedback checker. GestureX will remind users to communicate respectfully.</p>
+      <div class="message-row">
+        <input id="userMessage" type="text" maxlength="250" placeholder="Write a message here...">
+        <button class="btn btn-primary" id="checkMessageBtn">Check message</button>
+      </div>
+      <p class="moderation-result" id="moderationResult" aria-live="polite">
+        Your message will be checked on this page.
+      </p>
+    </section>
+
+    <section class="developer-section">
+      <div class="section-tag">MEET THE CREATOR</div>
+      <h2>Built with curiosity.<br><span>Powered by creativity.</span></h2>
+
+      <div class="developer-card">
+        <div class="developer-avatar">AY</div>
+        <div class="developer-info">
+          <div class="creator-label">PROJECT CREATOR</div>
+          <h3>Aditya Yadav</h3>
+          <p>B.Tech CSE Student · Web Developer · AI Explorer</p>
+          <div class="social-links">
+            <a href="https://github.com/imaditydv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/aditya-yadav-9a0614454" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="developer-badge">CREATOR</div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <span>© 2026 GESTUREX PRO</span>
+    <span>MADE BY ADITYA YADAV</span>
+  </footer>
 
   <script type="module" src="script.js"></script>
 </body>
