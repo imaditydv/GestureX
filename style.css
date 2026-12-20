@@ -1,0 +1,295 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 15% 10%, #24205a 0%, transparent 38%),
+    radial-gradient(ellipse at 85% 80%, #152d58 0%, transparent 35%),
+    #080b18;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span,
+.hero h1 span {
+  color: #a78bfa;
+}
+
+.status {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  background: #8b5cf6;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 62px);
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+.camera-card,
+.result-card {
+  background: #11182a;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 20px 60px #00000025;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.card-heading h2 {
+  font-size: 18px;
+}
+
+#cameraStatus {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.camera-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #080d19;
+}
+
+video,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+video {
+  transform: scaleX(-1);
+}
+
+canvas {
+  pointer-events: none;
+}
+
+.camera-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #080d19;
+  gap: 10px;
+  padding: 15px;
+}
+
+.camera-message h3 {
+  font-size: 17px;
+}
+
+.camera-message p,
+.hint {
+  color: #8790a5;
+  font-size: 12px;
+}
+
+.camera-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.start-btn {
+  color: white;
+  background: linear-gradient(100deg, #7c3aed, #4f46e5);
+}
+
+.stop-btn {
+  color: white;
+  background: #273147;
+}
+
+.hint {
+  margin-top: 14px;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.result-label {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.number {
+  font-size: 105px;
+  font-weight: bold;
+  margin: 15px 0;
+  background: linear-gradient(135deg, #c4b5fd, #818cf8);
+  color: transparent;
+  background-clip: text;
+}
+
+.result-subtitle {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background: #ffffff15;
+  margin: 25px 0;
+}
+
+.stats {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+}
+
+.stats span {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.stats p {
+  font-size: 11px;
+  color: #929bb0;
+  margin-top: 7px;
+}
+
+.hand-heading {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.hand-details {
+  color: #aeb8cc;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  color: #778096;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 45px;
+}
+
+@media (max-width: 750px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 35px 15px;
+  }
+
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .controls button {
+    flex: 1;
+    padding: 12px 8px;
+  }
+}
